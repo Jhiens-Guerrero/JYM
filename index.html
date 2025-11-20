@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Propuesta para mi Reyna ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+        --blue-1:#cfe4ff;   /* azul pastel más suave */
+        --blue-2:#aed2ff;   /* azul vivo */
+        --blue-3:#8bc0ff;   /* azul más intenso */
+        --accent:#0f4c9b;   /* azul vivo, elegante */
+        --glow:#6fa7ff;     /* brillo más suave */
+        --card:#ffffff;
+        --glass: rgba(255,255,255,0.55);
+    }
+
+    *{ box-sizing:border-box; }
+
+    /* -------------------------------------------
+       FONDO: Aquí irá tu FOTO DE MATRIMONIO
+       -------------------------------------------
+       Cuando me mandes la foto, remplazaré 
+       'MI_FOTO_MATRIMONIO.jpg' por el archivo real
+    ------------------------------------------- */
+    body{
+      font-family:'Nunito',system-ui;
+      margin:0;
+
+      /* FOTO DE MATRIMONIO de fondo (pendiente de activar) */
+      /* Descomentar cuando tengamos la foto
+      background:
+        linear-gradient(200deg,var(--blue-1),var(--blue-2),var(--blue-3)),
+        url('MI_FOTO_MATRIMONIO.jpg') center/cover no-repeat;
+      background-attachment: fixed;
+      */
+
+      /* Fondo azul mientras tanto */
+      background:
+        linear-gradient(200deg, rgba(207,228,255,0.90), rgba(174,210,255,0.90), rgba(139,192,255,0.90)),
+        url('matri.png') -110px center/60% no-repeat,
+        url('VyBxd.png') 1300px center/33% no-repeat;
+      background-attachment: fixed;
+
+      color:#073b57;
+      animation:fadeIn 1.6s ease;
+    }
+
+    @keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+
+    .container{
+      max-width:1100px;
+      margin:40px auto;
+      padding:24px;
+    }
+
+    /* HEADER */
+    header{
+      display:flex;
+      gap:20px;
+      align-items:center;
+      justify-content:center;
+      flex-wrap:wrap;
+      text-align:center;
+      margin-bottom:20px;
+    }
+
+    /* Imagen principal */
+    .hero-pic{
+      width:360px;
+      height:360px;
+      border-radius:50%;
+      overflow:hidden;
+      border:6px solid rgba(255,255,255,0.7);
+      box-shadow:0 0 30px var(--glow), 0 10px 30px rgba(0,0,0,0.15);
+      flex:0 0 360px;
+      transition:transform .3s ease;
+    }
+
+    .hero-pic:hover{
+      transform:scale(1.03);
+    }
+
+    .hero-pic img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    h1{
+      font-family:'Playfair Display',serif;
+      font-size:34px;
+      margin:0;
+      color:#0a3f63;
+      text-shadow:0 0 8px rgba(135,187,255,0.5);
+    }
+
+    p.lead{
+      margin:6px 0 0;
+      color:#093047;
+      line-height:1.6;
+      font-size:16px;
+    }
+
+    /* TARJETAS */
+    .options{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:18px;
+    }
+
+    .frame-outer{
+      padding:14px;
+      border-radius:18px;
+      background:linear-gradient(180deg,rgba(255,255,255,0.65),rgba(255,255,255,0.3));
+      box-shadow:0 0 18px rgba(125,175,255,0.3), 0 8px 24px rgba(10,30,50,0.1);
+      transition:transform .3s ease, box-shadow .3s ease;
+    }
+
+    .frame-outer:hover{
+      transform:translateY(-6px);
+      box-shadow:0 0 28px rgba(125,175,255,0.5);
+    }
+
+    .frame-middle{
+      border:3px solid rgba(43,108,176,0.18);
+      padding:10px;
+      border-radius:12px;
+    }
+
+    .frame-inner{
+      background:var(--card);
+      padding:12px;
+      border-radius:10px;
+      border:1px dashed rgba(43,108,176,0.15);
+    }
+
+    .card-image{
+      width:100%;
+      height:180px;
+      border-radius:8px;
+      overflow:hidden;
+      margin-bottom:10px;
+      box-shadow:0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .card-image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .card-title{
+      font-weight:700;
+      margin:0 0 6px;
+      color:#0a3f63;
+      font-size:18px;
+    }
+
+    .card-desc{
+      font-size:14px;
+      color:#235a79;
+      margin:0 0 10px;
+    }
+
+    .card-actions{
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+
+    /* BOTONES */
+    .btn{
+      padding:8px 12px;
+      border-radius:10px;
+      border:0;
+      cursor:pointer;
+      font-weight:700;
+      transition:all .25s ease;
+    }
+
+    .btn-primary{
+      background:linear-gradient(90deg,var(--accent),#1378ff);
+      color:white;
+      box-shadow:0 4px 12px rgba(0,70,200,0.35);
+    }
+
+    .btn-primary:hover{
+      transform:scale(1.05);
+      box-shadow:0 6px 18px rgba(0,70,200,0.45);
+    }
+
+    .btn-ghost{
+      background:transparent;
+      border:2px solid rgba(43,108,176,0.25);
+      color:#093047;
+    }
+
+    .btn-ghost:hover{
+      background:rgba(43,108,176,0.1);
+    }
+
+    /* CARD SELECCIONADA */
+    .selected{
+      outline:4px solid rgba(30,144,255,0.28);
+      transform:translateY(-4px);
+      box-shadow:0 0 26px rgba(125,175,255,0.6);
+    }
+
+    footer{
+      margin-top:28px;
+      padding:18px;
+      text-align:center;
+      color:#08324a;
+      font-size:15px;
+      text-shadow:0 0 6px rgba(160,200,255,0.4);
+    }
+
+    /* MODAL */
+    .modal{
+      display:none;
+      position:fixed;
+      z-index:1000;
+      left:0;
+      top:0;
+      width:100%;
+      height:100%;
+      overflow:auto;
+      background-color:rgba(0,0,0,0.6);
+      padding-top:60px;
+      backdrop-filter:blur(5px);
+    }
+
+    .modal-content{
+      background-color:var(--card);
+      margin:5% auto;
+      padding:24px;
+      border-radius:14px;
+      width:90%;
+      max-width:500px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.25);
+      color:#073b57;
+      text-align:center;
+      position:relative;
+      animation:pop .5s ease;
+    }
+
+    @keyframes pop{
+      from{transform:scale(.8); opacity:0;}
+      to{transform:scale(1); opacity:1;}
+    }
+
+    .modal-content h2{
+      font-family:'Playfair Display',serif;
+      margin-top:0;
+      color:var(--accent);
+      text-shadow:0 0 5px rgba(140,190,255,0.4);
+    }
+
+    .modal-content img{
+      width:100%;
+      max-height:400px;
+      object-fit:cover;
+      border-radius:8px;
+      margin-bottom:15px;
+      box-shadow:0 6px 15px rgba(0,0,0,0.2);
+    }
+
+    .close{
+      color:#aaa;
+      position:absolute;
+      top:10px;
+      right:20px;
+      font-size:32px;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    .close:hover{ color:#000; }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- OPCIONAL: CORAZONES EN LOS COSTADOS (cuando quieras agregar imágenes) -->
+  <!-- 
+  <img src="corazon_izq.png" class="decor-left">
+  <img src="corazon_der.png" class="decor-right">
+  -->
+
+  <div class="container">
+
+    <!-- MÚSICA -->
+    <audio id="bgm" src="Para_mi_gordita_hermosa.mp3" loop></audio>
+
+    <!-- HEADER -->
+    <header>
+      <div class="hero-pic" id="heroPic">
+        <img src="Mi gordita.jpg" alt="Foto de mi princesa">
+      </div>
+      <div>
+        <h1>Para mi engreida💙</h1>
+        <p class="lead">Gracias desde el fondo de mi corazón,gracias por alegrar mis días.
+
+Aunque la distancia nos separe, tú siempre estás conmigo… aquí, dentro de mí corazón.
+
+Gracias por alegrar mis días con tu voz.
+Gracias por hacerme renegar , porque hasta eso me gusta de ti.
+Gracias por ser mi engreída, mi mimada, mi renegona preciosa.
+Gracias por ser la Reina de mi vida.</p>
+      </div>
+    </header>
+
+    <!-- TARJETAS -->
+    <main class="options">
+
+      <!-- CARD 1 -->
+      <div class="frame-outer">
+        <div class="frame-middle">
+          <div class="frame-inner">
+            <div class="card-image"><img src="Ima1.jpg" alt="Ramo de Girasoles"></div>
+            <h3 class="card-title">Un pequeño regalo 🌻</h3>
+            <p class="card-desc">Click en ver mi chinita hermosa</p>
+            <div class="card-actions">
+              <button class="btn btn-primary" onclick="playMusic();selectCard(this)">Elegir</button>
+              <button class="btn btn-ghost" onclick="playMusic();openModal('Mi ramo de flores para ti mi chinita hermosa','Girasoles_con_corona.jpg','Te mereces una corona 👑 porque eres la Reyna de mi vida.')">Ver</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="frame-outer">
+        <div class="frame-middle">
+          <div class="frame-inner">
+            <div class="card-image"><img src="PelRosas.png" alt="Ramo 2"></div>
+            <h3 class="card-title">Te amo mi Gordita hermosa</h3>
+            <p class="card-desc">Dale click en ver mi Gordita hermosa</p>
+            <div class="card-actions">
+              <button class="btn btn-primary" onclick="playMusic();selectCard(this)">Elegir</button>
+              <button class="btn btn-ghost" onclick="playMusic();openModal('Soy yo, con lentes, con mi jean azul y marron xd','Ventana2.webp','Espero te haya hecho reir xd, cada momento a tu lado fue hermoso, divertido y lindo,gracias por ayudarme cuando estaba en la depresion, gracias por levantarme, siempre estaras en mi corazon,marcaste mi alma,gracias por ser mi luz. Te amo mi gordita hermosa')">Ver</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="frame-outer">
+        <div class="frame-middle">
+          <div class="frame-inner">
+            <div class="card-image"><img src="BYV.jpg" alt="Ramo 3"></div>
+            <h3 class="card-title">Para la Dueña de mi Corazón...</h3>
+            <p class="card-desc">Muchas gracias</p>
+            <div class="card-actions">
+              <button class="btn btn-primary" onclick="playMusic();selectCard(this)">Elegir</button>
+              <button class="btn btn-ghost" onclick="playMusic();openModal(
+                'Mi Reyna',
+                'Mi_chinita.jpg',
+                'Sabes, amor… Me he dado cuenta de algo.Me he dado cuenta de que ahora me escuchas más,que eres más tranquila conmigo,más dulce, más paciente, más amorosa.Me doy cuenta de que me das mas tiempo,que estás para mí, y eso para mí significa mucho.Tal vez no pueda estar a tu lado ahora,tal vez no pueda abrazarte cuando te sientes sola,pero te juro que agradezco cada cambio y cada esfuerzo tuyo.Gracias por ser más paciente conmigo y gracias por crecer conmigo.Eres la dueña de mi corazón y de mi alma.Eres mi reina, mi diosa, mi mejor amiga, mi chica…la que me hace sentir que incluso en la distancia,yo nunca estoy solo'
+              )">Ver</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <footer>
+      <p>Hecho con mi ❤️ para mi Reyna.</p>
+    </footer>
+
+  </div>
+
+  <!-- MODAL DE PREVISUALIZACIÓN -->
+  <div id="previewModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2 id="modalTitle"></h2>
+      <img id="modalImage" src="">
+      <p id="modalDescription"></p>
+    </div>
+  </div>
+
+  <script>
+    function playMusic(){
+        const audio = document.getElementById("bgm");
+        audio.volume = 1.0;
+        audio.play().catch(()=>{});
+    }
+
+    function selectCard(button){
+      document.querySelectorAll('.frame-outer').forEach(f=>f.classList.remove('selected'));
+      button.closest('.frame-outer').classList.add('selected');
+      alert('Has elegido ser mi compañera de vida 💙');
+    }
+
+    var modal=document.getElementById("previewModal");
+
+    function openModal(title,img,desc){
+      document.getElementById('modalTitle').innerText=title;
+      document.getElementById('modalImage').src=img;
+      document.getElementById('modalDescription').innerText=desc;
+      modal.style.display="block";
+    }
+
+    function closeModal(){ modal.style.display="none"; }
+
+    window.onclick=function(e){
+      if(e.target==modal) modal.style.display="none";
+    }
+  </script>
+
+</body>
+</html>
